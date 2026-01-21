@@ -1,0 +1,27 @@
+import { useEffect, useState } from "react";
+import { api } from "../api/client";
+
+function Dashboard() {
+  const [stats, setStats] = useState(null);
+
+  useEffect(() => {
+    api.get("/stats/dashboard")
+      .then(res => setStats(res.data))
+      .catch(err => console.error(err));
+  }, []);
+
+  if (!stats) return <p>Loading dashboard...</p>;
+
+  return (
+    <div>
+      <h2>Dashboard</h2>
+      <ul>
+        <li>Total students: {stats.totalStudents}</li>
+        <li>Total books: {stats.totalBooks}</li>
+        <li>Borrowed now: {stats.borrowedNow}</li>
+      </ul>
+    </div>
+  );
+}
+
+export default Dashboard;
